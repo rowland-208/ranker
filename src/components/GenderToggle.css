@@ -1,0 +1,18 @@
+.gender-toggle {
+  display: inline-flex;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.gender-toggle button {
+  border: none;
+  background: white;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  font: inherit;
+  color: #666;
+}
+.gender-toggle button.active {
+  background: #222;
+  color: white;
+}

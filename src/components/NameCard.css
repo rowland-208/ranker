@@ -1,0 +1,23 @@
+.name-card {
+  width: 100%;
+  flex: 1 1 0;
+  border: none;
+  border-radius: 16px;
+  background: #fafafa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease;
+  font: inherit;
+}
+
+.name-card:hover { background: #f0f0f0; }
+.name-card:active { transform: scale(0.98); }
+
+.name-card__name {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 600;
+  color: #222;
+}
