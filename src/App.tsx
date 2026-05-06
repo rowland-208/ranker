@@ -1,122 +1,41 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from 'react';
+import { useRatings } from './hooks/useRatings';
+import { GenderToggle } from './components/GenderToggle';
+import { DuelView } from './components/DuelView';
+import { Leaderboard } from './components/Leaderboard';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+type View = 'duel' | 'leaderboard';
+
+export default function App() {
+  const [view, setView] = useState<View>('duel');
+  const { gender, setGender, top, bottom, applyResult, resetCurrentGender, storeSnapshot } = useRatings();
+
+  const onPickTop = () => top && bottom && applyResult(top, bottom);
+  const onPickBottom = () => top && bottom && applyResult(bottom, top);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app">
+      <header className="app__header">
+        <h1>Baby Name Ranker</h1>
+        <div className="app__controls">
+          <GenderToggle value={gender} onChange={setGender} />
+          <button className="app__list-btn" onClick={() => setView(view === 'duel' ? 'leaderboard' : 'duel')}>
+            {view === 'duel' ? '☰ List' : 'Back'}
+          </button>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      </header>
+      <main className="app__main">
+        {view === 'duel' ? (
+          top && bottom ? (
+            <DuelView top={top} bottom={bottom} onPickTop={onPickTop} onPickBottom={onPickBottom} />
+          ) : (
+            <p style={{ textAlign: 'center', padding: '2rem' }}>Loading…</p>
+          )
+        ) : (
+          <Leaderboard store={storeSnapshot} onReset={resetCurrentGender} onClose={() => setView('duel')} />
+        )}
+      </main>
+    </div>
+  );
 }
-
-export default App
